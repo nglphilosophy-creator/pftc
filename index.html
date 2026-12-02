@@ -1,207 +1,552 @@
-
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Publishing for the Cycle</title>
-
     <style>
-
         :root { 
-
             --bg: #fdfcf9; 
-
             --text: #1a1a1a; 
-
             --accent: #2d3748; 
-
             --card-bg: #ffffff; 
-
             --border: #e2e8f0;
-
+        }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; padding: 4vw; line-height: 1.6; }
+        
+        /* Top Site Switcher Bar */
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            margin-bottom: 2.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .site-nav-btn {
+            background: #ffffff;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 0.55rem 1.05rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .site-nav-btn:hover {
+            border-color: var(--accent);
+            background: #f7fafc;
+        }
+        .site-nav-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
         }
 
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; padding: 4vw; line-height: 1.6; }
-
-        
+        .page-view { display: none; }
+        .page-view.active { display: block; }
 
         .top-section { max-width: 900px; margin-bottom: 4rem; }
-
         header h1 { font-size: 3rem; font-weight: 900; letter-spacing: -2px; margin-bottom: 1.5rem; }
-
         .description { font-size: 1.1rem; color: #333; margin-bottom: 2rem; }
-
         .journal-link { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-
-
         .criteria-section { background: #f7fafc; border: 1px solid var(--border); padding: 2.5rem; border-radius: 8px; margin-bottom: 4rem; }
-
         .criteria-section h2 { font-size: 1.2rem; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; }
 
-
-
         .ranking-table { width: 100%; border-collapse: collapse; margin-bottom: 5rem; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-
         .ranking-table th { text-align: left; background: var(--accent); color: white; padding: 1.2rem; font-size: 0.8rem; text-transform: uppercase; }
-
         .ranking-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); font-weight: 700; }
-
         .dept-link { color: inherit; text-decoration: none; border-bottom: 1px solid #cbd5e0; }
-
         .dept-link:hover { border-bottom-color: var(--accent); }
 
-
-
        .philosophers-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-
-    gap: 2.5rem;
-
-    align-items: start;
-
-}
-
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 2.5rem;
+            align-items: start;
+        }
         .philosopher-card { background: var(--card-bg); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-
         .p-name { font-size: 1.5rem; font-weight: 800; display: block; }
-
         .p-dept { color: #718096; font-size: 0.85rem; margin-bottom: 1.5rem; display: block; font-weight: 600; }
-
         
-
         .cycle-label { font-size: 0.65rem; background: #2d3748; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 800; margin-bottom: 1rem; display: inline-block; }
-
         .article { font-size: 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: flex-start; }
-
         .journal { font-weight: 700; width: 130px; flex-shrink: 0; font-style: italic; color: #4a5568; }
-
         .title { color: #555; }
 
+        .insights-section {
+            max-width: 900px;
+            margin: 5rem 0;
+        }
+        .insights-section h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 2.5rem;
+        }
+        .insight-block {
+            margin-bottom: 3rem;
+        }
+        .insight-block h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+        .insight-block p {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.7;
+        }
+        .stat-row {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem 1.5rem;
+            flex: 1;
+            min-width: 160px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .stat-card .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--accent);
+            display: block;
+        }
+        .stat-card .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #718096;
+            font-weight: 600;
+        }
+        .speed-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        .speed-table th {
+            text-align: left;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .speed-table td {
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .speed-table tr:first-child td {
+            font-weight: 800;
+        }
+        .speed-table .years {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .insight-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 3rem 0;
+        }
+        .topic-bar-container {
+            margin: 1rem 0;
+        }
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .topic-bar-label {
+            width: 180px;
+            flex-shrink: 0;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        .topic-bar-track {
+            flex: 1;
+            height: 18px;
+            background: #edf2f7;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        .topic-bar-value {
+            width: 40px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #718096;
+            margin-left: 0.5rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .three-in-one-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .three-in-one-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .three-in-one-card .trio-name {
+            font-weight: 800;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .three-in-one-card .trio-year {
+            font-size: 0.8rem;
+            color: #718096;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .three-in-one-card .trio-journals {
+            font-size: 0.8rem;
+            color: #4a5568;
+            font-style: italic;
+        }
+        .coauth-pair {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .coauth-ampersand {
+            font-weight: 900;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .coauth-venue {
+            color: #718096;
+            font-style: italic;
+            font-size: 0.8rem;
+        }
+        .easter-egg {
+            background: #f7fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem 2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            color: #333;
+        }
 
+        /* Philosopher's Annual, By Department Styles (Matched to Cycle Aesthetic) */
+        .pa-subnav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+        .pa-tab {
+            background: #f7fafc;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pa-tab:hover { border-color: var(--accent); }
+        .pa-tab.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .pa-panel { display: none; }
+        .pa-panel.active { display: block; }
+
+        .pa-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .pa-toolbar h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+        .pa-meta {
+            font-size: 0.85rem;
+            color: #718096;
+            font-weight: 500;
+        }
+        .pa-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            align-items: center;
+        }
+        .pa-input, .pa-select {
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 0.55rem 0.85rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--text);
+        }
+        .pa-input { min-width: 250px; flex: 1; max-width: 380px; }
+        .pa-btn {
+            background: #ffffff;
+            color: var(--accent);
+            border: 1px solid #cbd5e0;
+            padding: 0.55rem 0.95rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pa-btn:hover { background: #f7fafc; border-color: var(--accent); }
+        .pa-btn-dark {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .pa-btn-dark:hover { background: #1a202c; }
+
+        .pa-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .pa-table th {
+            text-align: left;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 1.1rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .pa-table td {
+            padding: 0.95rem 1.1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            font-size: 0.95rem;
+        }
+        .pa-data-row { cursor: pointer; transition: background 0.1s ease; }
+        .pa-data-row:hover { background: #f7fafc; }
+        .pa-data-row.expanded { background: #edf2f7; }
+        .pa-rank { font-weight: 800; width: 65px; font-variant-numeric: tabular-nums; }
+        .pa-dept { font-weight: 800; white-space: nowrap; }
+        .pa-num { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; width: 90px; }
+        .pa-table th.pa-num { text-align: right; }
+        .pa-surnames { font-weight: 500; color: #2d3748; }
+        .pa-caret {
+            display: inline-block;
+            width: 14px;
+            font-size: 0.7rem;
+            color: #718096;
+            transition: transform 0.15s ease;
+        }
+        .pa-data-row.expanded .pa-caret { transform: rotate(90deg); color: var(--accent); }
+
+        .pa-drawer td {
+            background: #f7fafc;
+            padding: 1.1rem 1.4rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .pa-drawer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.85rem;
+        }
+        .pa-faculty-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            font-size: 0.85rem;
+        }
+        .pa-faculty-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .pa-vol-tag {
+            font-size: 0.72rem;
+            background: #edf2f7;
+            color: var(--accent);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .pa-faculty-note {
+            font-size: 0.78rem;
+            color: #718096;
+            font-weight: 400;
+        }
+
+        .pa-callout {
+            background: #f7fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem 1.75rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .pa-callout p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #333;
+            max-width: 62ch;
+        }
+        .pa-callout-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .pa-vol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+        .pa-vol-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem 1.4rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .pa-vol-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+        .pa-vol-year {
+            font-size: 0.8rem;
+            color: #718096;
+            font-weight: 600;
+        }
+        .pa-vol-list {
+            margin: 0;
+            padding-left: 1.1rem;
+            font-size: 0.86rem;
+            color: #333;
+        }
+        .pa-vol-list li { margin-bottom: 0.3rem; }
 
         footer { margin-top: 8rem; padding-top: 3rem; border-top: 1px solid var(--border); color: #718096; font-size: 0.9rem; }
-
         .contact-blurb { background: #edf2f7; padding: 1.5rem; border-radius: 6px; color: #2d3748; margin-bottom: 2rem; display: inline-block; font-weight: 500; }
-
     </style>
-
 </head>
-
 <body>
 
+<nav class="site-nav" aria-label="Site sections">
+    <button class="site-nav-btn active" id="nav-cycle" onclick="showMainSection('cycle')">Publishing for the Cycle</button>
+    <button class="site-nav-btn" id="nav-phil-annual" onclick="showMainSection('phil-annual')">Philosopher’s Annual, By Department</button>
+</nav>
 
+<!-- ===================================================================== -->
+<!-- SECTION 1: EXISTING "PUBLISHING FOR THE CYCLE" SITE (PRESERVED INTACT) -->
+<!-- ===================================================================== -->
+<div id="section-cycle" class="page-view active">
 
 <div class="top-section">
-
     <header>
-
         <h1>Publishing for the Cycle</h1>
-
         <div class="description">
-
             <p>Let’s say that one 'publishes for the cycle' when and only when one publishes a stand-alone, single- or multi-authored article in each of 
-
-                <a style="text-decoration:none; <a class="journal-link" href="https://philosophicalreview.org">The Philosophical Review</a>, 
-
-                <a style="text-decoration:none; <a class="journal-link" href="https://onlinelibrary.wiley.com/journal/14680068">Noûs</a>, 
-
-                <a style="text-decoration:none; <a class="journal-link" href="https://academic.oup.com/mind">Mind</a>,
-
-                <a style="text-decoration:none; <a class="journal-link" href="https://onlinelibrary.wiley.com/journal/19331592">Philosophy and Phenomenological Research</a>, and 
-
-                <a style="text-decoration:none; <a class="journal-link" href="https://www.journalofphilosophy.org">The Journal of Philosophy</a>, informally and semi-formally recognized as academic philosophy's <a style="text-decoration:none; <a class="journal-link" href="https://leiterreports.com/2022/08/23/best-general-journals-of-philosophy-2022-via-the-condorcet-method-and-via-an-average-of-both-methods/">"Top 5"</a> generalist journals.
-
+                <a class="journal-link" href="https://philosophicalreview.org">The Philosophical Review</a>, 
+                <a class="journal-link" href="https://onlinelibrary.wiley.com/journal/14680068">Noûs</a>, 
+                <a class="journal-link" href="https://academic.oup.com/mind">Mind</a>,
+                <a class="journal-link" href="https://onlinelibrary.wiley.com/journal/19331592">Philosophy and Phenomenological Research</a>, and 
+                <a class="journal-link" href="https://www.journalofphilosophy.org">The Journal of Philosophy</a>, informally and semi-formally recognized as academic philosophy's <a class="journal-link" href="https://leiterreports.com/2022/08/23/best-general-journals-of-philosophy-2022-via-the-condorcet-method-and-via-an-average-of-both-methods/">"Top 5"</a> generalist journals.
             </p>
-
             <p>Think of a philosopher publishing for the cycle like a baseball player “hitting for the cycle”, or hitting a single, double, triple, and home run in one game. Hitting for the cycle isn’t the best thing a player can do for their team (Cf. hitting four home runs), but it’s impressive in its own way.</p>
-
-            <p>This website displays philosophers' cycles and a ranking of philosophy departments in terms of them.</p>
-
-            
-
+            <p>This website displays philosophers' cycles and a ranking of philosophy departments in terms of them. See also <a class="journal-link" href="#phil-annual" onclick="showMainSection('phil-annual'); return false;">Philosopher’s Annual, By Department</a>.</p>
         </div>
-
     </header>
-
 </div>
 
-
-
 <table class="ranking-table">
-
     <thead>
-
         <tr><th>Rank</th><th>Institution</th><th>Cyclers</th><th>Total Cycles</th></tr>
-
     </thead>
-
     <tbody>
-
         <tr><td>01</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://dornsife.usc.edu/phil/">Univ. of Southern California (USC)</a></td><td>Gallow (1), Hawthorne (4), Russell (1)</td><td>6</td></tr>
-
         <tr><td>02</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.princeton.edu/">Princeton University</a></td><td>Johnston (1), Nebel (2)</td><td>3</td></tr>
-
         <tr><td>03</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://www.colorado.edu/philosophy/">University of Colorado, Boulder</a></td><td>Huemer (1), Pasnau (1)</td><td>2</td></tr>
-
         <tr><td>03</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://as.nyu.edu/philosophy.html">New York University (NYU)</a></td><td>Hopkins (1), Mandelkern (1) </td><td>2</td></tr>
-
         <tr><td>03</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.rutgers.edu">Rutgers University</a></td><td>Schaffer (1), Sider (1) </td><td>2</td></tr>
-
         <tr><td>03</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://liberalarts.utexas.edu/philosophy/">University of Texas at Austin</a></td><td>Schoenfield (1), Tye (1)</td><td>2</td></tr>
-
         <tr><td>03</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.virginia.edu">University of Virgina (UVA)</a></td><td>Merricks (2)</td><td>2</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://www.uva.nl/en/discipline/philosophy/philosophy.html">University of Amsterdam</a></td><td>Douven (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.ucr.edu">University of California, Riverside</a></td><td>Fischer (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.cornell.edu">Cornell University</a></td><td>Shoemaker (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://www.gla.ac.uk/subjects/philosophy/">University of Glasgow</a></td><td>Boylan (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.umd.edu/">University of Maryland, College Park</a></td><td>Santorio (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.mit.edu/">Massachusetts Institute of Technology (MIT)</a></td><td>Hedden (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.nd.edu">University of Notre Dame</a></td><td>Audi (1) </td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://www.philosophy.ox.ac.uk/home">University of Oxford</a></td><td>Enoch (1) </td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://www.st-andrews.ac.uk/philosophy/">University of St Andrews</a></td><td>D'Ambrosio (1)</td><td>1</td></tr>
-
         <tr><td>04</td><td><a class="dept-link" style="text-decoration:none; border-bottom:none;" href="https://philosophy.yale.edu/">Yale University</a></td><td>Greco (1)</td><td>1</td></tr>
-
-        <tr><td>05</td><td>Remaining ~3k philosophy departments</a></td><td>~30k philosophers  (0)</td><td>0</td></tr>
-
+        <tr><td>05</td><td>Remaining ~3k philosophy departments</td><td>~30k philosophers (0)</td><td>0</td></tr>
     </tbody>
-
 </table>
 
 <section class="criteria-section">
-
     <h2>Department Cycle Criteria</h2>
-
     <ul style="margin: 0; padding-left: 1.2rem;">
-
         <li><strong>Active Faculty:</strong> Only cycles from full-time faculty members count toward a department's total.</li>
-
         <li><strong>Authorship:</strong> Single-authored and multi-authored articles qualify.</li>
-
         <li><strong>Article Type:</strong> Only original, refereed, stand-alone articles count.</li>
-
     </ul>
-
 </section>
 
 <section class="criteria-section" style="margin-bottom: 4rem;">
@@ -224,2806 +569,1226 @@
     </ul>
 </section>
 
-
 <div class="philosophers-grid">
 
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://jdmitrigallow.com/">J. Dmitri Gallow</a>
-
     </span>
-
     <span class="p-dept">University of Southern California</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/go.pl?aid=GALTCD-3">
-
                     The Causal Decision Theorist’s Guide to Managing the News (2020)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GALUFE">
-
                     Updating for Externalists (2021)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/go.pl?aid=GALETC-3">
-
                     Escaping the Cycle (2021)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/go.pl?aid=GALCPA-8">
-
                     A Model-Invariant Theory of Causation (2021)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/go.pl?aid=GALCCW">
-
                     Causal Counterfactuals without Miracles or Backtracking (2024)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
-
 
    <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://dornsife.usc.edu/profile/john-hawthorne/">John Hawthorne</a>
-
     </span>
-
     <span class="p-dept">University of Southern California</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Nous</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/OLEHAA">Haecceitism and Anti-Haecceitism in Leibniz's Philosophy (w/ Cover, 1996)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWDCA">Deeply Contingent A Priori Knowledge (2002)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/ARNBID-2">Bayesianism, Infinite Decisions and Binding (w/ Arntzenius & Elga, 2004)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWKAA">Knowledge and Action (w/ Stanley, 2008)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DORSPA-2">Semantic Plasticity and Speech Reports (w/ Dorr, 2014)</a>
-
             </span>
-
         </div>
-
     </div>
-
-
-
     <!-- Cycle 02 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 02</div>
-
-
-
         <div class="article">
-
             <span class="journal">Nous</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/OLEMAT">Minimalism and Truth (w/ Oppy, 1997)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWCAC-2">Chance and Counterfactuals (2005)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWACA-4">Assertion, Context, and Epistemic Accessibility (w/ Magidor, 2009)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWOWS">On Words (w/ Lepore, 2011)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/RUSGDT-2">General Dynamic Triviality Theorems (w/ Russell, 2016)</a>
-
             </span>
-
         </div>
-
     </div>
-
-
-
     <!-- Cycle 03 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 03</div>
-
-
-
         <div class="article">
-
             <span class="journal">Nous</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWBAZ">Before-Effect and Zeno Causality (2000)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWAAE">Assertion and Epistemic Opacity (w/ Magidor, 2010)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/BLUIPP">Inheritance: Professor Procrastinate and the Logic of Obligation (w/ Blumberg, 2021)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWNSP">Not So Phenomenal! (w/ Lasonen-Aarnio, 2021)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GOLSCA-5">Safety, Closure and Extended Methods (w/ Goldstein, 2024)</a>
-
             </span>
-
         </div>
-
     </div>
-
-
-
     <!-- Cycle 04 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 04</div>
-
-
-
         <div class="article">
-
             <span class="journal">Nous</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWWHA">Why Humeans Are Out of Their Minds (2004)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HAWHMA">How Many Angels Can Dance on the Head of A Pin? (w/ Uzquiano, 2011)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SPEDPA">Doncaster Pandas and Caesar's Armadillo (w/ Spectre, 2024)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/ISAMUA-2">Multiple Universes and Self-Locating Evidence (w/ Russell & Isaacs, 2022)</a>
-
             </span>
-
         </div>
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GOOUTM">Unknowable Truths (w/ Yli-Vakkuri & Goodsell, 2025)</a>
-
             </span>
-
         </div>
-
     </div>
-
-
-
 </div>
 
 <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://jefelino.github.io/">Jeffrey Sanford Russell</a>
-
     </span>
-
     <span class="p-dept">USC</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/RUSAFC">
-
                     Actuality for Counterpart Theorists (2013)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/RUSCAA-5">
-
                     Composition as Abstraction (2017)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/BACTLO-5">
-
                     The Logic of Opacity (w/ Bacon, 2017)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/ISAUWE">
-
                     Updating Without Evidence (w/ Isaacs, 2023)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/ISAMUA-2">
-
                     Multiple Universes and Self-Locating Evidence (w/ Isaacs & Hawthorne, 2022)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
-   
-
 <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://www.miriamschoenfield.com/">Miriam Schoenfield</a>
-
     </span>
-
     <span class="p-dept">University of Texas at Austin</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SCHPTB">
-
                     Permission to Believe: Why Permissivism Is True and What It Tells Us About Irrelevant Influences on Belief (2012)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SCHBRA-15">
-
                     Bridging Rationality and Accuracy (2015)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/SCHAAB-12">
-
                     An Accuracy Based Approach to Higher Order Evidence (2016)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SCHCDN-4">
-
                     Conditionalization Does Not (in General) Maximize Expected Accuracy (2017)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DOGWIA-6">
-
                     Why I Am Not a Boltzmann Brain (w/ Dogramaci, 2025)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://www.michaeltye.us">Michael Tye</a>
-
     </span>
-
     <span class="p-dept">University of Texas at Austin</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/TYEACA-2">
-
                     A Causal Analysis of Seeing (1982)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/TYETDA-2">
-
                     The Debate about Mental Imagery (1984)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/TYETPT-2">
-
                     The Picture Theory of Images (1988)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/TYETSQ">
-
                     The Subjective Qualities of Experience (1986)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/TYEQCA-2">
-
                     Qualia, Content, and the Inverted Spectrum (1994)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://spot.colorado.edu/~huemer/">Michael Huemer</a>
-
     </span>
-
     <span class="p-dept">University of Colorado, Boulder</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HUEDRA">
-
                     Direct Realism and the Brain-in-a-Vat Argument (2000)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HUEVIC-2">
-
                     Van Inwagen’s Consequence Argument (2000)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HUEIDO">
-
                     In Defence of Repugnance (2008)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HUEDPT">
-
                     Does Probability Theory Refute Coherentism? (2011)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HUEEIE-2">
-
                     Existence Is Evidence of Immortality (2021)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://wp.nyu.edu/artsampscience-hopkins/">Robert Hopkins</a>
-
     </span>
-
     <span class="p-dept">NYU</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HOPRAM">
-
                     Resemblance and Misrepresentation (1994)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HOPED">
-
                     Explaining Depiction (1995)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HOPWIW">
-
                     What is Wrong With Moral Testimony? (2007)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HOPHTB-2">
-
                     How to Be a Pessimist about Aesthetic Testimony (2011)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HOPFPE">
-
                     Factive Pictorial Experience: What's Special About Photographs? (2010)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://mmandelkern.github.io">Matt Mandelkern</a>
-
     </span>
-
     <span class="p-dept">NYU</span>
-
-
-
     <div class="cycle-label">Cycle 01</div>
-
-
-
     <div class="article">
-
         <span class="journal">Phil Review</span>
-
         <span class="title">
-
             <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MANBM-2">Bounded Modality (2019)</a>
-
         </span>
-
     </div>
-
     <div class="article">
-
         <span class="journal">Mind</span>
-
         <span class="title">
-
             <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/KHOTRA">Triviality Results (2019)</a>
-
         </span>
-
     </div>
-
     <div class="article">
-
         <span class="journal">Noûs</span>
-
         <span class="title">
-
             <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MANPMS-2">Practical Moore Sentences (2019)</a>
-
         </span>
-
     </div>
-
     <div class="article">
-
         <span class="journal">J. Phil</span>
-
         <span class="title">
-
             <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/MANIPT-2">If p, then p! (2021)</a>
-
         </span>
-
     </div>
-
     <div class="article">
-
         <span class="journal">PPR</span>
-
         <span class="title">
-
             <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/MANCAA-6">Chance, Ability, and Control (2024)</a>
-
         </span>
-
     </div>
-
 </div>
 
-
-
-    
-
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://philosophy.nd.edu/people/faculty/robert-audi/">Robert Audi</a>
-
     </span>
-
     <span class="p-dept">University of Notre Dame</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/AUDI">Intending (1973)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/AUDBAA">Believing and Affirming (1982)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/AUDAFR">
-
                     Acting for Reasons (1986)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/AUDJTA">
-
                     Justification, Truth, and Reliability (1988)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/AUDARN">
-
                     Are Reasons Normatively Basic? (2022)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
     
-
-<div class="philosophers-grid">
-
 <div class="philosopher-card">
-
-
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://johno.scholar.princeton.edu">Mark Johnston</a>
-
     </span>
-
     <span class="p-dept">Princeton University</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/JOHCIN">Constitution is not Identity (1992)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/JOHRAR-8">Reasons and Reductionism (1992)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/JOHTAO-45">The Authority of Affect (2001)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/JOHH">Hylomorphism (2006)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/JOHTPP-5">The Personite Problem: Should Practical Reason Be Tabled? (2016)</a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
     </div>
-
-
 
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://jakenebel.com/">Jake Nebel</a>
-
     </span>
-
     <span class="p-dept">Princeton University</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/NEBTGT">
-
                     The Good, the Bad, and the Transitivity of Better Than (2018)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/NEBTSO">
-
                     The Sum of Well-Being (2023)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/NEBEWN">
-
                     Ethics without Numbers (2024)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/go.pl?aid=BUCTVO-2">
-
                     The Value of Risky Prospects (forthcoming)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/archive/HEDMCA.pdf">
-
                     Multidimensional Concepts and Disparate Scale Types (2024)
-
                 </a>
-
             </span>
-
         </div>
-
 <!-- Cycle 02 -->
   <div class="cycle-block">
     <div class="cycle-label">Cycle 02</div>
-
     <div class="article">
       <span class="journal">Phil Review</span>
       <span class="title">
         <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/NEBHFA">Hopes, Fears, and Other Grammatical Scarecrows (2019)</a>
       </span>
     </div>
-
     <div class="article">
       <span class="journal">Mind</span>
       <span class="title">
         <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/NEBNRA">Normative Reasons as Reasons Why We Ought (2019)</a>
       </span>
     </div>
-
     <div class="article">
       <span class="journal">PPR</span>
       <span class="title">
         <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/NEBAWI">Aggregation Without Interpersonal Comparisons of Well-Being (2021)</a>
       </span>
     </div>
-
     <div class="article">
       <span class="journal">Noûs</span>
       <span class="title">
         <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/DORTCF-2">The Case for Comparability (2023), with Cian Dorr and Jake Zuehl</a>
       </span>
     </div>
-
     <div class="article">
       <span class="journal">J. Phil</span>
       <span class="title">
         <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/NEBWRO">Welfare Reflections: On Duality Conditions in the Theory of Value (forthcoming)</a>
       </span>
     </div>
-
   </div>
 </div>
-
     </div>
 
-
-
-</div>
-
-    
-
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://jonathanschaffer.org/">Jonathan Schaffer</a>
-
     </span>
-
     <span class="p-dept">Rutgers University</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://www.jonathanschaffer.org/props.pdf">
-
                     Causes as Probability-Raisers of Processes (2001)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://www.jonathanschaffer.org/fundamental.pdf">
-
                     Is There a Fundamental Level? (2003)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://www.jonathanschaffer.org/knowanswer.pdf">
-
                     Knowing the Answer (2007)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://www.jonathanschaffer.org/monism.pdf">
-
                     Monism: The Priority of the Whole (2010)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://www.jonathanschaffer.org/internal.pdf">
-
                     The Internal Relatedness of All Things (2010)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://tedsider.org/">Ted Sider</a>
-
     </span>
-
     <span class="p-dept">Rutgers University</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://tedsider.org/papers/sparseness_immanence_naturalness.pdf">
-
                     Sparseness, Immanence, and Naturalness (1995)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://tedsider.org/papers/4d.pdf">
-
                     Four-Dimensionalism (1997)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://tedsider.org/papers/presentism.pdf">
-
                     Presentism and Ontological Commitment (1999)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://tedsider.org/papers/maximality_and_intrinsic_properties.pdf">
-
                     Maximality and Intrinsic Properties (2001)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://tedsider.org/papers/quantifiers_and_temporal_ontology.pdf">
-
                     Quantifiers and Temporal Ontology (2006)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
-
 
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://www.trentonmerricks.com">Trenton Merricks</a>
-
     </span>
-
     <span class="p-dept">UVA</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MEREAI">
-
                     Endurance and Indiscernibility (1994)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERWET">
-
                     Warrant Entails Truth (1995)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MEROTI">
-
                     On the Incompatibility of Enduring and Perduring Entities (1995)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERTAN">
-
                     There Are No Criteria of Identity Over Time (1998)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERTAF">
-
                     Truth and Freedom (2009)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
     <!-- Cycle 02 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 02</div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERATD">
-
                     Against the Doctrine of Microphysical Supervenience (1998)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MEREPC">
-
                     Endurance, Psychological Continuity, and the Importance of Personal Identity (1999)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERPPA">
-
                     Persistence, Parts, and Presentism (1999)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERTEO">
-
                     The End of Counterpart Theory (2003)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MERFAF">
-
                     Foreknowledge and Freedom (2011)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
-
 
    <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://philpeople.org/profiles/igor-douven">Igor Douven</a>
-
     </span>
-
     <span class="p-dept">University of Amsterdam</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DOUPMA-2">
-
                     Putnam’s Model-Theoretic Argument Reconstructed (1999)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DOUAKA">
-
                     Assertion, Knowledge, and Rational Credibility (2006)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DOUAPD-5">
-
                     A Pragmatic Dissolution of Harman’s Paradox (2007)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/ROMANR">
-
                     A New Resolution of the Judy Benjamin Problem (2011)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DECWIG">
-
                     What Is Graded Membership? (2012)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
     
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://philpeople.org/profiles/john-martin-fischer">John Martin Fischer</a>
-
     </span>
-
     <span class="p-dept">University of California, Riverside</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/FISRAC">
-
                     Responsibility and Control (1982)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/FISFAF">
-
                     Freedom and Foreknowledge (1983)
-
                 </a>
-
             </span>
-
         </div>
-
-        
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/FISFAM">
-
                     Freedom and Miracles (1988)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/FISS">
-
                     Scotism (1994)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
-        
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/FISTPO-3">
-
                     The Physiognomy of Responsibility (w/ Tognazzini 2011)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://spot.colorado.edu/~pasnau/inprint/?utm_source=chatgpt.com">Robert Pasnau</a>
-
     </span>
-
     <span class="p-dept">University of Colorado, Boulder</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://spot.colorado.edu/~pasnau/inprint/fsm.pdf">
-
                     Form, Substance, and Mechanism (2004)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://spot.colorado.edu/~pasnau/inprint/2q.pdf">
-
                     A Theory of Secondary Qualities (2006)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/PASVD">
-
                     Veiled Disagreement (2014)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/PASEI">
-
                     Epistemology Idealized (2014)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://spot.colorado.edu/~pasnau/inprint/pasnau.bias.pdf">
-
                     Bias and Interpersonal Skepticism (2022)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://sites.google.com/site/dshoemakr/home">David Shoemaker</a>
-
     </span>
-
     <span class="p-dept">Cornell University</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SHOPIA-2">
-
                     Personal Identity and Practical Concerns (2007)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://www.dropbox.com/scl/fi/yyiyytia5gx92w2dk5xmc/Shoemaker-Published-Response-Dependent-Responsibility.pdf?rlkey=fdt3hbqh961ksa50my82ejmqg&e=1&dl=0">
-
                     Response-Dependent Responsibility; Or, A Funny Thing Happened on the Way to Blame (2017)
-
                 </a>
-
             </span>
-
         </div>
-
-        
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SHOMTF">
-
                     Moral Torch Fishing: A Signaling Theory of Blame (w/ Manuel Vargas, 2018)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SHOHF">
-
                     Hurt Feelings (2019)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
-        
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://onlinelibrary.wiley.com/doi/10.1111/phpr.13070">
-
                     The Identity of What? Pluralism, Practical Interests, and Individuation (w/ Vilius Dranseika & Shaun Nichols, 2024)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
     <div class="philosopher-card">
-
-
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="http://david-h-boylan.weebly.com">David Boylan</a>
-
     </span>
-
     <span class="p-dept">University of Glasgow</span>
-
-
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/MANAM">Agentive Modals (w/ Mandelkern & Schultheis, 2017)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/BOYCSI-2">Counterfactual Skepticism is (Just) Skepticism (2024)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/BOYWTF">What the Future ’Might’ Brings (2020)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/BOYDSE">Does Success Entail Ability? (2021)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/BOYHSI">How Strong Is a Counterfactual? (w/ Ginger Schultheis, 2021)</a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
     
-
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://brianhedden.wixsite.com/home">Brian Hedden</a>
-
     </span>
-
     <span class="p-dept">MIT</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GREUAM">
-
                     Uniqueness and Metaepistemology (w/ Greco, 2016)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HEDCDT">
-
                     Counterfactual Decision Theory (2023)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HEDDOV">
-
                     Dimensions of Value (w/ Muñoz, 2024)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HEDPAP-2">
-
                     Parity and Pareto (2024)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/HEDMCA">
-
                     Multidimensional Concepts and Disparate Scale Types (w/ Nebel, 2024)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
-
 <div class="philosopher-card">
-
-
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="http://paolosantorio.net/">Paolo Santorio</a>
-
     </span>
-
     <span class="p-dept">University of Maryland, College Park</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SANNKA-2">Nonfactual Know-How and the Boundaries of Semantics (2016)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/SANPSF">Path Semantics for Indicative Conditionals (2022)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SANTIC-6">Trivializing Informational Consequence (2022)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/SANPOC-5">Probabilities of Counterfactuals are Counterfactual Probabilities (2025)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/SANAAD-11">Ability as Dependence Modality (2025)</a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
-
 <div class="philosopher-card">
-
     <!-- Header -->
     <span class="p-name">
         <a style="text-decoration:none;" class="journal-link" href="https://en.law.huji.ac.il/people/david-enoch">David Enoch</a>
     </span>
     <span class="p-dept">University of Oxford</span>
-
     <!-- Cycle 01 -->
     <div class="cycle-block">
         <div class="cycle-label">Cycle 01</div>
-
         <div class="article">
             <span class="journal">Phil Review</span>
             <span class="title">
@@ -3032,7 +1797,6 @@
                 </a>
             </span>
         </div>
-
         <div class="article">
             <span class="journal">Noûs</span>
             <span class="title">
@@ -3041,7 +1805,6 @@
                 </a>
             </span>
         </div>
-
         <div class="article">
             <span class="journal">Mind</span>
             <span class="title">
@@ -3050,7 +1813,6 @@
                 </a>
             </span>
         </div>
-
         <div class="article">
             <span class="journal">PPR</span>
             <span class="title">
@@ -3059,7 +1821,6 @@
                 </a>
             </span>
         </div>
-
         <div class="article">
             <span class="journal">J. Phil</span>
             <span class="title">
@@ -3068,625 +1829,108 @@
                 </a>
             </span>
         </div>
-
     </div>
-
 </div>
-
-
-</div>
-
-<div class="philosophers-grid">
-
-
-
-    
-
-</div>
-
-
 
     <div class="philosopher-card">
-
-
-
     <!-- Header -->
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://justindambrosio.wixsite.com/philosophy">Justin D’Ambrosio</a>
-
     </span>
-
     <span class="p-dept">University of St. Andrews</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DAMSVA">
-
                     Semantic Verbs Are Intensional Transitives (2019)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DAMANP">
-
                     A New Perceptual Adverbialism (2019)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/DAMRAT-2">
-
                     Ramsification and the Ramifications of Prior’s Puzzle (2021)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/DAMPPG-2">
-
                     Prior’s Puzzle Generalized (2023)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/DAMMUB">
-
                     Manipulative Underspecification (2025)
-
                 </a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
-
-
 
 <div class="philosopher-card">
-
-
-
     <span class="p-name">
-
         <a style="text-decoration:none;" class="journal-link" href="https://sites.google.com/site/dlgreco/">Daniel Greco</a>
-
     </span>
-
     <span class="p-dept">Yale University</span>
-
-
-
     <!-- Cycle 01 -->
-
     <div class="cycle-block">
-
         <div class="cycle-label">Cycle 01</div>
-
-
-
         <div class="article">
-
             <span class="journal">Phil Review</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GRETIO-10">The Impossibility of Skepticism (2012)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">PPR</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GREIAF-3">Iteration and Fragmentation (2015)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">J. Phil</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GREUAM">Uniqueness and Metaepistemology (w/ Hedden, 2016)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Mind</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philarchive.org/rec/GRECMH">Cognitive Mobile Homes (2017)</a>
-
             </span>
-
         </div>
-
-
-
         <div class="article">
-
             <span class="journal">Noûs</span>
-
             <span class="title">
-
                 <a style="text-decoration:none;" class="journal-link" href="https://philpapers.org/rec/GREJAE">Justifications and Excuses in Epistemology (2019)</a>
-
             </span>
-
         </div>
-
-
-
     </div>
-
-
-
 </div>
 
 </div>
-
-</div>
-
-</div>
-
-<style>
-
-    .insights-section {
-
-        max-width: 900px;
-
-        margin: 5rem 0;
-
-    }
-
-    .insights-section h2 {
-
-        font-size: 2.2rem;
-
-        font-weight: 900;
-
-        letter-spacing: -1.5px;
-
-        margin-bottom: 2.5rem;
-
-    }
-
-    .insight-block {
-
-        margin-bottom: 3rem;
-
-    }
-
-    .insight-block h3 {
-
-        font-size: 1.1rem;
-
-        text-transform: uppercase;
-
-        letter-spacing: 1px;
-
-        color: var(--accent);
-
-        margin-bottom: 0.8rem;
-
-        font-weight: 800;
-
-    }
-
-    .insight-block p {
-
-        font-size: 1rem;
-
-        color: #333;
-
-        line-height: 1.7;
-
-    }
-
-    .stat-row {
-
-        display: flex;
-
-        gap: 1.5rem;
-
-        flex-wrap: wrap;
-
-        margin: 1.5rem 0;
-
-    }
-
-    .stat-card {
-
-        background: white;
-
-        border: 1px solid var(--border);
-
-        border-radius: 8px;
-
-        padding: 1.2rem 1.5rem;
-
-        flex: 1;
-
-        min-width: 160px;
-
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-
-    }
-
-    .stat-card .stat-number {
-
-        font-size: 2rem;
-
-        font-weight: 900;
-
-        letter-spacing: -1px;
-
-        color: var(--accent);
-
-        display: block;
-
-    }
-
-    .stat-card .stat-label {
-
-        font-size: 0.75rem;
-
-        text-transform: uppercase;
-
-        letter-spacing: 0.5px;
-
-        color: #718096;
-
-        font-weight: 600;
-
-    }
-
-    .speed-table {
-
-        width: 100%;
-
-        border-collapse: collapse;
-
-        margin: 1rem 0;
-
-        font-size: 0.9rem;
-
-    }
-
-    .speed-table th {
-
-        text-align: left;
-
-        background: var(--accent);
-
-        color: white;
-
-        padding: 0.8rem 1rem;
-
-        font-size: 0.7rem;
-
-        text-transform: uppercase;
-
-        letter-spacing: 0.5px;
-
-    }
-
-    .speed-table td {
-
-        padding: 0.6rem 1rem;
-
-        border-bottom: 1px solid var(--border);
-
-    }
-
-    .speed-table tr:first-child td {
-
-        font-weight: 800;
-
-    }
-
-    .speed-table .years {
-
-        font-weight: 700;
-
-        font-variant-numeric: tabular-nums;
-
-    }
-
-    .insight-divider {
-
-        border: none;
-
-        border-top: 1px solid var(--border);
-
-        margin: 3rem 0;
-
-    }
-
-    .topic-bar-container {
-
-        margin: 1rem 0;
-
-    }
-
-    .topic-bar-row {
-
-        display: flex;
-
-        align-items: center;
-
-        margin-bottom: 0.5rem;
-
-        font-size: 0.85rem;
-
-    }
-
-    .topic-bar-label {
-
-        width: 180px;
-
-        flex-shrink: 0;
-
-        font-weight: 600;
-
-        color: #4a5568;
-
-    }
-
-    .topic-bar-track {
-
-        flex: 1;
-
-        height: 18px;
-
-        background: #edf2f7;
-
-        border-radius: 3px;
-
-        overflow: hidden;
-
-    }
-
-    .topic-bar-fill {
-
-        height: 100%;
-
-        background: var(--accent);
-
-        border-radius: 3px;
-
-        transition: width 0.3s ease;
-
-    }
-
-    .topic-bar-value {
-
-        width: 40px;
-
-        text-align: right;
-
-        font-weight: 700;
-
-        font-size: 0.8rem;
-
-        color: #718096;
-
-        margin-left: 0.5rem;
-
-        font-variant-numeric: tabular-nums;
-
-    }
-
-    .three-in-one-grid {
-
-        display: grid;
-
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-
-        gap: 1rem;
-
-        margin: 1rem 0;
-
-    }
-
-    .three-in-one-card {
-
-        background: white;
-
-        border: 1px solid var(--border);
-
-        border-radius: 8px;
-
-        padding: 1.2rem;
-
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-
-    }
-
-    .three-in-one-card .trio-name {
-
-        font-weight: 800;
-
-        font-size: 1rem;
-
-        display: block;
-
-        margin-bottom: 0.3rem;
-
-    }
-
-    .three-in-one-card .trio-year {
-
-        font-size: 0.8rem;
-
-        color: #718096;
-
-        font-weight: 600;
-
-        display: block;
-
-        margin-bottom: 0.5rem;
-
-    }
-
-    .three-in-one-card .trio-journals {
-
-        font-size: 0.8rem;
-
-        color: #4a5568;
-
-        font-style: italic;
-
-    }
-
-    .coauth-pair {
-
-        display: flex;
-
-        align-items: center;
-
-        gap: 0.8rem;
-
-        margin-bottom: 0.75rem;
-
-        font-size: 0.9rem;
-
-    }
-
-    .coauth-ampersand {
-
-        font-weight: 900;
-
-        color: var(--accent);
-
-        font-size: 1.1rem;
-
-    }
-
-    .coauth-venue {
-
-        color: #718096;
-
-        font-style: italic;
-
-        font-size: 0.8rem;
-
-    }
-
-    .easter-egg {
-
-        background: #f7fafc;
-
-        border: 1px solid var(--border);
-
-        border-left: 4px solid var(--accent);
-
-        padding: 1.5rem 2rem;
-
-        border-radius: 0 8px 8px 0;
-
-        margin: 1.5rem 0;
-
-        font-size: 0.95rem;
-
-        color: #333;
-
-    }
-
-</style>
-
-
 
 <section class="insights-section">
-
     <h2>Fun with the Data</h2>
 
-
-
-       <!-- SPEED RECORDS -->
+    <!-- SPEED RECORDS -->
     <div class="insight-block">
         <h3>The Speed Records</h3>
         <div class="stat-row">
@@ -3952,55 +2196,348 @@
     </div>
 </section>
 
+</div><!-- end #section-cycle -->
 
 
+<!-- ===================================================================== -->
+<!-- SECTION 2: PHILOSOPHER'S ANNUAL, BY DEPARTMENT                        -->
+<!-- ===================================================================== -->
+<div id="section-phil-annual" class="page-view">
 
+    <div class="top-section" style="margin-bottom: 2.5rem;">
+        <header>
+            <h1>Philosopher’s Annual, By Department</h1>
+            <div class="description">
+                <p>Each year, <a class="journal-link" href="https://www.philosophersannual.org"><em>The Philosopher’s Annual</em></a> selects the ten best philosophy articles published in the preceding calendar year. This page ranks PhD-granting philosophy departments by cumulative selection credits earned by their current active faculty across nineteen volumes (Volumes XXVII–XLV, covering the literature of 2007–2025).</p>
+            </div>
+        </header>
 
+        <section class="criteria-section" style="margin-bottom: 2rem;">
+            <h2>Ranking Criteria</h2>
+            <ul style="margin: 0; padding-left: 1.2rem;">
+                <li><strong>Window:</strong> <em>Philosopher’s Annual</em> Vols. XXVII–XLV (literature of 2007–2025; 190 selected papers).</li>
+                <li><strong>Active Faculty:</strong> Active, full-time philosophy faculty members under age 85 count toward their current home department’s total (1 credit per selection).</li>
+                <li><strong>Programs:</strong> PhD-granting philosophy departments only.</li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="pa-subnav" role="tablist" aria-label="Philosopher's Annual views">
+        <button class="pa-tab active" data-pa-view="top23">Top 23 Departments (2+ Credits)</button>
+        <button class="pa-tab" data-pa-view="volumes">Volumes XXVII–XLV</button>
+    </div>
+
+    <!-- PA VIEW 1: TOP 23 DEPARTMENTS (31 DEPARTMENTS WITH 2+ CREDITS) -->
+    <div id="pa-view-top23" class="pa-panel active">
+        <div class="pa-toolbar">
+            <div>
+                <h2>Top 23 Departments (2+ Selection Credits)</h2>
+                <div class="pa-meta">31 departments ranked through the 9-way tie at 23 · Click any row to inspect faculty &amp; volumes</div>
+            </div>
+            <button class="pa-btn" id="pa-toggle-all">Expand all faculty</button>
+        </div>
+
+        <table class="pa-table">
+            <thead>
+                <tr>
+                    <th class="pa-rank">Rank</th>
+                    <th>Department</th>
+                    <th class="pa-num">Credits</th>
+                    <th class="pa-num">Faculty</th>
+                    <th>Counted Faculty Surnames</th>
+                </tr>
+            </thead>
+            <tbody id="pa-tbody-top23"></tbody>
+        </table>
+
+        <div class="pa-callout">
+            <p><strong>Explore the volumes:</strong> Browse all 190 selected articles across the 19 annual volumes (Volumes XXVII–XLV).</p>
+            <div class="pa-callout-btns">
+                <button class="pa-btn pa-btn-dark" data-pa-jump="volumes">Volume Archive →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PA VIEW 4: VOLUMES XXVII–XLV -->
+    <div id="pa-view-volumes" class="pa-panel">
+        <div class="pa-toolbar">
+            <div>
+                <h2>Selections by Volume (XXVII–XLV)</h2>
+                <div class="pa-meta">All 190 selected articles across 19 annual volumes (2007–2025 literature)</div>
+            </div>
+            <input type="search" id="pa-vol-search" class="pa-input" placeholder="Filter volumes by author or year...">
+        </div>
+        <div class="pa-vol-grid" id="pa-vol-grid"></div>
+    </div>
+
+</div><!-- end #section-phil-annual -->
 
 
 <footer>
-
     <div class="contact-blurb">
-
         Notice an error? Please reach out.
-
     </div>
-
     <p>Data current as of Feb 2026.</p>
-
-    <p>Vibe coded to impress the D-suite by partial cycler <a class="journal-link" href="https://www.nglaskowski.com" style="text-decoration:none;">N. G. Laskowski</a> but beware, philosophers, of  <a class="journal-link" href="https://dailynous.com/2026/01/28/value-capture-in-philosophy/" style="text-decoration:none;">value capture</a>.
-
+    <p>Vibe coded to impress the D-suite by partial cycler <a class="journal-link" href="https://www.nglaskowski.com" style="text-decoration:none;">N. G. Laskowski</a> but beware, philosophers, of <a class="journal-link" href="https://dailynous.com/2026/01/28/value-capture-in-philosophy/" style="text-decoration:none;">value capture</a>.</p>
 </footer>
 
-    <!-- your existing content -->
+<script>
+    function showMainSection(sectionName, updateHash = true) {
+        const isPA = sectionName === 'phil-annual';
+        document.getElementById('section-cycle').classList.toggle('active', !isPA);
+        document.getElementById('section-phil-annual').classList.toggle('active', isPA);
+        document.getElementById('nav-cycle').classList.toggle('active', !isPA);
+        document.getElementById('nav-phil-annual').classList.toggle('active', isPA);
 
+        if (updateHash) {
+            history.replaceState(null, '', isPA ? '#phil-annual' : '#');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
+    document.addEventListener('DOMContentLoaded', function () {
+        const h = location.hash.replace('#', '');
+        if (h === 'phil-annual' || ['top23', 'volumes'].includes(h)) {
+            showMainSection('phil-annual', false);
+            if (['top23', 'volumes'].includes(h)) {
+                switchPaView(h, false);
+            }
+        }
+    });
 
-    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    window.addEventListener('hashchange', function () {
+        const h = location.hash.replace('#', '');
+        if (h === 'phil-annual') {
+            showMainSection('phil-annual', false);
+        } else if (['top23', 'volumes'].includes(h)) {
+            showMainSection('phil-annual', false);
+            switchPaView(h, false);
+        } else {
+            showMainSection('cycle', false);
+        }
+    });
 
-    <script>
+    // =========================================================================
+    // PHILOSOPHER'S ANNUAL, BY DEPARTMENT DATA & LOGIC
+    // =========================================================================
+    const RANKING_DATA = [{"Rank": 1, "Department": "NYU", "Selection credits": 13, "Philosophers counted": 7}, {"Rank": 2, "Department": "USC", "Selection credits": 12, "Philosophers counted": 6}, {"Rank": 3, "Department": "Toronto", "Selection credits": 8, "Philosophers counted": 7}, {"Rank": 3, "Department": "Princeton", "Selection credits": 8, "Philosophers counted": 5}, {"Rank": 5, "Department": "Rutgers", "Selection credits": 6, "Philosophers counted": 4}, {"Rank": 5, "Department": "Oxford", "Selection credits": 6, "Philosophers counted": 5}, {"Rank": 5, "Department": "Notre Dame", "Selection credits": 6, "Philosophers counted": 5}, {"Rank": 5, "Department": "LSE", "Selection credits": 6, "Philosophers counted": 5}, {"Rank": 9, "Department": "UNC Chapel Hill", "Selection credits": 5, "Philosophers counted": 4}, {"Rank": 9, "Department": "Michigan", "Selection credits": 5, "Philosophers counted": 4}, {"Rank": 9, "Department": "MIT", "Selection credits": 5, "Philosophers counted": 5}, {"Rank": 9, "Department": "Berkeley", "Selection credits": 5, "Philosophers counted": 5}, {"Rank": 13, "Department": "UC Irvine", "Selection credits": 4, "Philosophers counted": 3}, {"Rank": 13, "Department": "Wisconsin–Madison", "Selection credits": 4, "Philosophers counted": 3}, {"Rank": 13, "Department": "UT Austin", "Selection credits": 4, "Philosophers counted": 2}, {"Rank": 13, "Department": "Maryland", "Selection credits": 4, "Philosophers counted": 3}, {"Rank": 13, "Department": "Harvard", "Selection credits": 4, "Philosophers counted": 3}, {"Rank": 18, "Department": "Columbia", "Selection credits": 3, "Philosophers counted": 2}, {"Rank": 18, "Department": "UC San Diego", "Selection credits": 3, "Philosophers counted": 3}, {"Rank": 18, "Department": "Johns Hopkins", "Selection credits": 3, "Philosophers counted": 3}, {"Rank": 18, "Department": "ANU", "Selection credits": 3, "Philosophers counted": 3}, {"Rank": 18, "Department": "UCLA", "Selection credits": 3, "Philosophers counted": 2}, {"Rank": 23, "Department": "Yale", "Selection credits": 2, "Philosophers counted": 2}, {"Rank": 23, "Department": "Utah", "Selection credits": 2, "Philosophers counted": 1}, {"Rank": 23, "Department": "UCL", "Selection credits": 2, "Philosophers counted": 2}, {"Rank": 23, "Department": "St Andrews", "Selection credits": 2, "Philosophers counted": 2}, {"Rank": 23, "Department": "Penn", "Selection credits": 2, "Philosophers counted": 2}, {"Rank": 23, "Department": "LMU Munich", "Selection credits": 2, "Philosophers counted": 1}, {"Rank": 23, "Department": "Chicago", "Selection credits": 2, "Philosophers counted": 1}, {"Rank": 23, "Department": "Brown", "Selection credits": 2, "Philosophers counted": 2}, {"Rank": 23, "Department": "Arizona State", "Selection credits": 2, "Philosophers counted": 2}];
+    const AUTHORS_DATA = [{"p": "Marc Lange", "s": 3, "d": "Rutgers", "c": true, "st": "Active", "v": "XXIX, XXXIII, XL", "n": "Moved from UNC Chapel Hill, fall 2025", "u": ""}, {"p": "Kit Fine", "s": 3, "d": "NYU", "c": true, "st": "Active", "v": "XXX, XXXII, XXXIII", "n": "Also Birmingham", "u": ""}, {"p": "John Hawthorne", "s": 2, "d": "USC", "c": true, "st": "Active", "v": "XXXV, XLII", "n": "Also Australian Catholic University; co-author with Russell on two selections", "u": ""}, {"p": "Mark Schroeder", "s": 3, "d": "USC", "c": true, "st": "Active", "v": "XXVIII, XXIX, XXXI", "n": "", "u": ""}, {"p": "Jeffrey Sanford Russell", "s": 3, "d": "USC", "c": true, "st": "Active", "v": "XXXV, XLII, XLIII", "n": "Co-author with Hawthorne on two selections", "u": ""}, {"p": "Marko Malink", "s": 3, "d": "NYU", "c": true, "st": "Active", "v": "XXXII, XXXV, XXXVII", "n": "", "u": ""}, {"p": "Anat Schechtman", "s": 3, "d": "UT Austin", "c": true, "st": "Active", "v": "XXXIV, XXXVI, XXXIX", "n": "Previously Chicago and Wisconsin–Madison", "u": ""}, {"p": "Ned Block", "s": 1, "d": "NYU", "c": true, "st": "Active", "v": "XXX", "n": "", "u": ""}, {"p": "Alan Hájek", "s": 1, "d": "ANU", "c": true, "st": "Active", "v": "XLI", "n": "", "u": ""}, {"p": "Adam Elga", "s": 2, "d": "Princeton", "c": true, "st": "Active", "v": "XXVII, XXX", "n": "", "u": ""}, {"p": "Fabrizio Cariani", "s": 2, "d": "Maryland", "c": true, "st": "Active", "v": "XXVIII, XXXVI", "n": "Previously Northwestern", "u": ""}, {"p": "Michael Titelbaum", "s": 2, "d": "Wisconsin–Madison", "c": true, "st": "Active", "v": "XXVIII, XXXV", "n": "", "u": ""}, {"p": "Selim Berker", "s": 2, "d": "Harvard", "c": true, "st": "Active", "v": "XXIX, XXXVIII", "n": "", "u": ""}, {"p": "Ray Briggs", "s": 2, "d": "Chicago", "c": true, "st": "Active", "v": "XXIX, XXX", "n": "Listed in the Annual as Rachael Briggs; previously Stanford", "u": ""}, {"p": "Jessica Moss", "s": 2, "d": "NYU", "c": true, "st": "Active", "v": "XXIX, XXXIX", "n": "", "u": ""}, {"p": "Hannes Leitgeb", "s": 2, "d": "LMU Munich", "c": true, "st": "Active", "v": "XXX, XXXIV", "n": "", "u": ""}, {"p": "Michael Caie", "s": 2, "d": "Toronto", "c": true, "st": "Active", "v": "XXXII, XXXIII", "n": "", "u": ""}, {"p": "Justin Clarke-Doane", "s": 2, "d": "Columbia", "c": true, "st": "Active", "v": "XXXII, XXXIV", "n": "", "u": ""}, {"p": "David Enoch", "s": 2, "d": "Oxford", "c": true, "st": "Active", "v": "XXXII, XXXVII", "n": "Also listed by Oxford Philosophy; previously Hebrew University", "u": ""}, {"p": "Matthew Kotzen", "s": 2, "d": "UNC Chapel Hill", "c": true, "st": "Active", "v": "XXXII, XXXIII", "n": "", "u": ""}, {"p": "Sarah Moss", "s": 2, "d": "Michigan", "c": true, "st": "Active", "v": "XXXII, XXXIX", "n": "", "u": ""}, {"p": "Andrew Bacon", "s": 2, "d": "USC", "c": true, "st": "Active", "v": "XXXIII, XXXV", "n": "", "u": ""}, {"p": "Jc Beall", "s": 2, "d": "Notre Dame", "c": true, "st": "Active", "v": "XXXIII, XXXVIII", "n": "Previously UConn", "u": ""}, {"p": "Kenny Easwaran", "s": 2, "d": "UC Irvine", "c": true, "st": "Active", "v": "XXXIV, XXXV", "n": "Previously Texas A&M", "u": ""}, {"p": "Lara Buchak", "s": 2, "d": "Princeton", "c": true, "st": "Active", "v": "XXXV, XXXVII", "n": "Previously Berkeley", "u": ""}, {"p": "Una Stojnić", "s": 2, "d": "Princeton", "c": true, "st": "Active", "v": "XXXVI, XLI", "n": "", "u": ""}, {"p": "Liam Kofi Bright", "s": 2, "d": "LSE", "c": true, "st": "Active", "v": "XXXVII, XLV", "n": "", "u": ""}, {"p": "Jane Friedman", "s": 2, "d": "NYU", "c": true, "st": "Active", "v": "XXXVII, XL", "n": "", "u": ""}, {"p": "Dilip Ninan", "s": 2, "d": "Tufts", "c": true, "st": "Active", "v": "XXXVIII, XLIV", "n": "", "u": ""}, {"p": "C. Thi Nguyen", "s": 2, "d": "Utah", "c": true, "st": "Active", "v": "XXXIX, XL", "n": "", "u": ""}, {"p": "Vida Yao", "s": 2, "d": "UCLA", "c": true, "st": "Active", "v": "XL, XLIII", "n": "Moved from Rice, 2023", "u": ""}, {"p": "Michael Forster", "s": 1, "d": "Bonn", "c": true, "st": "Active", "v": "XXVII", "n": "At Bonn since 2013", "u": ""}, {"p": "Sally Haslanger", "s": 1, "d": "MIT", "c": true, "st": "Active", "v": "XXVII", "n": "", "u": ""}, {"p": "Thomas Hofweber", "s": 1, "d": "UNC Chapel Hill", "c": true, "st": "Active", "v": "XXVII", "n": "", "u": ""}, {"p": "Nadeem Hussain", "s": 1, "d": "Stanford", "c": true, "st": "Active", "v": "XXVII", "n": "", "u": ""}, {"p": "Shaun Nichols", "s": 1, "d": "Cornell", "c": true, "st": "Active", "v": "XXVII", "n": "At Cornell since 2019", "u": ""}, {"p": "Joshua Knobe", "s": 1, "d": "Yale", "c": true, "st": "Active", "v": "XXVII", "n": "", "u": ""}, {"p": "Seth Yalcin", "s": 1, "d": "Berkeley", "c": true, "st": "Active", "v": "XXVII", "n": "", "u": ""}, {"p": "Marc Pauly", "s": 1, "d": "Groningen", "c": true, "st": "Active", "v": "XXVIII", "n": "", "u": ""}, {"p": "Tamar Gendler", "s": 1, "d": "Yale", "c": true, "st": "Active", "v": "XXVIII", "n": "", "u": ""}, {"p": "Anthony Gillies", "s": 1, "d": "Arizona", "c": true, "st": "Active", "v": "XXVIII", "n": "Moved from Rutgers", "u": ""}, {"p": "Daniel Jacobson", "s": 1, "d": "Colorado Boulder", "c": true, "st": "Active", "v": "XXVIII", "n": "Moved from Michigan 2020", "u": ""}, {"p": "Cheryl Misak", "s": 1, "d": "Toronto", "c": true, "st": "Active", "v": "XXVIII", "n": "", "u": ""}, {"p": "Agustín Rayo", "s": 1, "d": "MIT", "c": true, "st": "Active", "v": "XXVIII", "n": "", "u": ""}, {"p": "James Dreier", "s": 1, "d": "Brown", "c": true, "st": "Active", "v": "XXIX", "n": "", "u": ""}, {"p": "Jonathan Schaffer", "s": 1, "d": "Rutgers", "c": true, "st": "Active", "v": "XXIX", "n": "", "u": ""}, {"p": "Patrick Girard", "s": 1, "d": "Auckland", "c": true, "st": "Active", "v": "XXIX", "n": "", "u": ""}, {"p": "Olivier Roy", "s": 1, "d": "Bayreuth", "c": true, "st": "Active", "v": "XXIX", "n": "", "u": ""}, {"p": "Andrew Chignell", "s": 1, "d": "Princeton", "c": true, "st": "Active", "v": "XXX", "n": "Joint appointment in Religion, Philosophy, and UCHV", "u": ""}, {"p": "Richard Pettigrew", "s": 1, "d": "Oxford", "c": true, "st": "Active", "v": "XXX", "n": "Moved from Bristol", "u": ""}, {"p": "Greg Restall", "s": 1, "d": "St Andrews", "c": true, "st": "Active", "v": "XXX", "n": "Moved from Melbourne 2021", "u": ""}, {"p": "Jacob Ross", "s": 1, "d": "USC", "c": true, "st": "Active", "v": "XXX", "n": "", "u": ""}, {"p": "Roger White", "s": 1, "d": "MIT", "c": true, "st": "Active", "v": "XXX", "n": "", "u": ""}, {"p": "Campbell Brown", "s": 1, "d": "LSE", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "John Horty", "s": 1, "d": "Maryland", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "Paul Katsafanas", "s": 1, "d": "Boston University", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "David Liebesman", "s": 1, "d": "Calgary", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "Wayne Myrvold", "s": 1, "d": "Western", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "Samir Okasha", "s": 1, "d": "Bristol", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "Joshua Schechter", "s": 1, "d": "Brown", "c": true, "st": "Active", "v": "XXXI", "n": "", "u": ""}, {"p": "Jason Turner", "s": 1, "d": "Notre Dame", "c": true, "st": "Active", "v": "XXXI", "n": "Moved from Arizona", "u": ""}, {"p": "Jacob Rosen", "s": 1, "d": "Pittsburgh", "c": true, "st": "Active", "v": "XXXII", "n": "", "u": ""}, {"p": "Jennifer Nagel", "s": 1, "d": "Toronto", "c": true, "st": "Active", "v": "XXXII", "n": "", "u": ""}, {"p": "Clinton Tolley", "s": 1, "d": "UC San Diego", "c": true, "st": "Active", "v": "XXXII", "n": "", "u": ""}, {"p": "Ian Phillips", "s": 1, "d": "Johns Hopkins", "c": true, "st": "Active", "v": "XXXIII", "n": "", "u": ""}, {"p": "Saba Bazargan", "s": 1, "d": "UC San Diego", "c": true, "st": "Active", "v": "XXXIV", "n": "Now Bazargan-Forward", "u": ""}, {"p": "Conor Mayo-Wilson", "s": 1, "d": "University of Washington", "c": true, "st": "Active", "v": "XXXIV", "n": "", "u": ""}, {"p": "Christopher Menzel", "s": 1, "d": "Texas A&M", "c": true, "st": "Active", "v": "XXXIV", "n": "", "u": ""}, {"p": "Samuel Newlands", "s": 1, "d": "Notre Dame", "c": true, "st": "Active", "v": "XXXIV", "n": "", "u": ""}, {"p": "Owen Ware", "s": 1, "d": "Toronto", "c": true, "st": "Active", "v": "XXXIV", "n": "", "u": ""}, {"p": "John Bengson", "s": 1, "d": "UT Austin", "c": true, "st": "Active", "v": "XXXV", "n": "Moved from Wisconsin 2022", "u": ""}, {"p": "James Messina", "s": 1, "d": "Wisconsin–Madison", "c": true, "st": "Active", "v": "XXXV", "n": "", "u": ""}, {"p": "Luc Bovens", "s": 1, "d": "UNC Chapel Hill", "c": true, "st": "Active", "v": "XXXVI", "n": "", "u": ""}, {"p": "Shamik Dasgupta", "s": 1, "d": "Berkeley", "c": true, "st": "Active", "v": "XXXVI", "n": "", "u": ""}, {"p": "Cian Dorr", "s": 1, "d": "NYU", "c": true, "st": "Active", "v": "XXXVI", "n": "", "u": ""}, {"p": "Jean-Luc Solère", "s": 1, "d": "Boston College", "c": true, "st": "Active", "v": "XXXVI", "n": "", "u": ""}, {"p": "Alex Voorhoeve", "s": 1, "d": "LSE", "c": true, "st": "Active", "v": "XXXVI", "n": "", "u": ""}, {"p": "Jeffrey Barrett", "s": 1, "d": "UC Irvine", "c": true, "st": "Active", "v": "XXXVII", "n": "", "u": ""}, {"p": "Kim Sterelny", "s": 1, "d": "ANU", "c": true, "st": "Active", "v": "XXXVII", "n": "", "u": ""}, {"p": "Mark Alfano", "s": 1, "d": "Macquarie University", "c": true, "st": "Active", "v": "XXXVIII", "n": "", "u": ""}, {"p": "J. Adam Carter", "s": 1, "d": "Glasgow", "c": true, "st": "Active", "v": "XXXVIII", "n": "", "u": ""}, {"p": "Guillermo Del Pinal", "s": 1, "d": "UMass Amherst", "c": true, "st": "Active", "v": "XXXVIII", "n": "", "u": ""}, {"p": "Louise Hanson", "s": 1, "d": "Oxford", "c": true, "st": "Active", "v": "XXXVIII", "n": "Moved from Durham 2020", "u": ""}, {"p": "Remco Heesen", "s": 1, "d": "LSE", "c": true, "st": "Active", "v": "XXXVIII", "n": "", "u": ""}, {"p": "Amia Srinivasan", "s": 1, "d": "Oxford", "c": true, "st": "Active", "v": "XXXVIII", "n": "Joint appointment (Politics & Philosophy)", "u": ""}, {"p": "Maegan Fairchild", "s": 1, "d": "Michigan", "c": true, "st": "Active", "v": "XXXIX", "n": "", "u": ""}, {"p": "Øystein Linnebo", "s": 1, "d": "Oslo", "c": true, "st": "Active", "v": "XXXIX", "n": "", "u": ""}, {"p": "Jon McGinnis", "s": 1, "d": "Toronto", "c": true, "st": "Active", "v": "XXXIX", "n": "Moved from UMSL 2024", "u": ""}, {"p": "Jennifer Morton", "s": 1, "d": "Penn", "c": true, "st": "Active", "v": "XXXIX", "n": "", "u": ""}, {"p": "Susanna Rinard", "s": 1, "d": "Harvard", "c": true, "st": "Active", "v": "XXXIX", "n": "", "u": ""}, {"p": "Zach Barnett", "s": 1, "d": "Notre Dame", "c": true, "st": "Active", "v": "XL", "n": "", "u": ""}, {"p": "Simon Shogry", "s": 1, "d": "Oxford", "c": true, "st": "Active", "v": "XL", "n": "", "u": ""}, {"p": "Renée Jorgensen", "s": 1, "d": "Michigan", "c": true, "st": "Active", "v": "XL", "n": "", "u": ""}, {"p": "Verónica Gómez Sánchez", "s": 1, "d": "Berkeley", "c": true, "st": "Active", "v": "XL", "n": "", "u": ""}, {"p": "Louis deRosset", "s": 1, "d": "Notre Dame", "c": true, "st": "Active", "v": "XLI", "n": "Moved from Vermont 2026", "u": ""}, {"p": "J. Dmitri Gallow", "s": 1, "d": "USC", "c": true, "st": "Active", "v": "XLI", "n": "", "u": ""}, {"p": "Matthew Mandelkern", "s": 1, "d": "NYU", "c": true, "st": "Active", "v": "XLI", "n": "", "u": ""}, {"p": "Stephen Menn", "s": 1, "d": "Toronto", "c": true, "st": "Active", "v": "XLI", "n": "Moved from McGill 2025", "u": ""}, {"p": "Shyam Nair", "s": 1, "d": "Arizona State", "c": true, "st": "Active", "v": "XLI", "n": "", "u": ""}, {"p": "Theron Pummer", "s": 1, "d": "St Andrews", "c": true, "st": "Active", "v": "XLI", "n": "", "u": ""}, {"p": "Monique Wonderly", "s": 1, "d": "Johns Hopkins", "c": true, "st": "Active", "v": "XLI", "n": "Moved from UCSD 2024", "u": ""}, {"p": "James Allen", "s": 1, "d": "Toronto", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Elizabeth Barnes", "s": 1, "d": "Virginia", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Richard Bradley", "s": 1, "d": "LSE", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Sarah Buss", "s": 1, "d": "Michigan", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Eddy Keming Chen", "s": 1, "d": "UC San Diego", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Karolina Hübner", "s": 1, "d": "UCLA", "c": true, "st": "Active", "v": "XLII", "n": "Moved from Cornell fall 2025", "u": ""}, {"p": "Yoaav Isaacs", "s": 1, "d": "Baylor", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Jake Quilty-Dunn", "s": 1, "d": "Rutgers", "c": true, "st": "Active", "v": "XLII", "n": "Moved from WashU 2023", "u": ""}, {"p": "Eric Mandelbaum", "s": 1, "d": "CUNY Graduate Center", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Francesca Zaffora Blando", "s": 1, "d": "Carnegie Mellon", "c": true, "st": "Active", "v": "XLII", "n": "", "u": ""}, {"p": "Mark Alznauer", "s": 1, "d": "Northwestern", "c": true, "st": "Active", "v": "XLIII", "n": "", "u": ""}, {"p": "Bradford Cokelet", "s": 1, "d": "Kansas", "c": true, "st": "Active", "v": "XLIII", "n": "", "u": ""}, {"p": "Kevin Dorst", "s": 1, "d": "MIT", "c": true, "st": "Active", "v": "XLIII", "n": "", "u": ""}, {"p": "Melissa Fusco", "s": 1, "d": "Columbia", "c": true, "st": "Active", "v": "XLIII", "n": "", "u": ""}, {"p": "Paul Pietroski", "s": 1, "d": "Rutgers", "c": true, "st": "Active", "v": "XLIII", "n": "", "u": ""}, {"p": "Alexander Williams", "s": 1, "d": "Maryland", "c": true, "st": "Active", "v": "XLIII", "n": "Joint Linguistics/Philosophy appointment", "u": ""}, {"p": "Berislav Marušić", "s": 1, "d": "Edinburgh", "c": true, "st": "Active", "v": "XLIII", "n": "Moved from Brandeis", "u": ""}, {"p": "Joshua Mendelsohn", "s": 1, "d": "Loyola Chicago", "c": true, "st": "Active", "v": "XLIII", "n": "", "u": ""}, {"p": "Jacob Nebel", "s": 1, "d": "Princeton", "c": true, "st": "Active", "v": "XLIII", "n": "Moved from USC", "u": ""}, {"p": "Rosalind Chaplin", "s": 1, "d": "UNC Chapel Hill", "c": true, "st": "Active", "v": "XLIV", "n": "", "u": ""}, {"p": "Caspar Jacobs", "s": 1, "d": "Leiden", "c": true, "st": "Active", "v": "XLIV", "n": "", "u": ""}, {"p": "Fiona Leigh", "s": 1, "d": "UCL", "c": true, "st": "Active", "v": "XLIV", "n": "", "u": ""}, {"p": "Daniel Muñoz", "s": 1, "d": "ANU", "c": true, "st": "Active", "v": "XLIV", "n": "Previously UNC Chapel Hill", "u": ""}, {"p": "Ian Shane Peebles", "s": 1, "d": "Arizona State", "c": true, "st": "Active", "v": "XLIV", "n": "", "u": ""}, {"p": "Ezra Rubenstein", "s": 1, "d": "Berkeley", "c": true, "st": "Active", "v": "XLIV", "n": "", "u": ""}, {"p": "Daniel Wodak", "s": 1, "d": "Penn", "c": true, "st": "Active", "v": "XLIV", "n": "", "u": ""}, {"p": "Sam Berstler", "s": 1, "d": "MIT", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Kyle Blumberg", "s": 1, "d": "Melbourne", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Ben Holguín", "s": 1, "d": "Johns Hopkins", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Cailin O'Connor", "s": 1, "d": "UC Irvine", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Olúfémi O. Táíwò", "s": 1, "d": "Georgetown", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Colin Chamberlain", "s": 1, "d": "UCL", "c": true, "st": "Active", "v": "XLV", "n": "Moved from Temple 2023", "u": ""}, {"p": "Elselijn Kingma", "s": 1, "d": "King's College London", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Fiona Woollard", "s": 1, "d": "Southampton", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Alexander Meehan", "s": 1, "d": "Wisconsin–Madison", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Snow Zhang", "s": 1, "d": "Berkeley", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}, {"p": "Paulina Sliwa", "s": 1, "d": "Vienna", "c": true, "st": "Active", "v": "XLV", "n": "Moved from Cambridge 2021", "u": ""}, {"p": "P. Quinn White", "s": 1, "d": "Harvard", "c": true, "st": "Active", "v": "XLV", "n": "", "u": ""}];
+    const SELECTIONS_DATA = [{"v": "XXVII", "y": 2007, "a": "Adam Elga"}, {"v": "XXVII", "y": 2007, "a": "Justin Fisher"}, {"v": "XXVII", "y": 2007, "a": "Michael Forster"}, {"v": "XXVII", "y": 2007, "a": "Clark Glymour"}, {"v": "XXVII", "y": 2007, "a": "Sally Haslanger"}, {"v": "XXVII", "y": 2007, "a": "Thomas Hofweber"}, {"v": "XXVII", "y": 2007, "a": "Nadeem Hussain"}, {"v": "XXVII", "y": 2007, "a": "Shaun Nichols, Joshua Knobe"}, {"v": "XXVII", "y": 2007, "a": "Peter Vanderschraaf"}, {"v": "XXVII", "y": 2007, "a": "Seth Yalcin"}, {"v": "XXVIII", "y": 2008, "a": "Fabrizio Cariani, Marc Pauly, Josh Snyder"}, {"v": "XXVIII", "y": 2008, "a": "Thomas Forster"}, {"v": "XXVIII", "y": 2008, "a": "Tamar Gendler"}, {"v": "XXVIII", "y": 2008, "a": "Anthony Gillies, Kai von Fintel"}, {"v": "XXVIII", "y": 2008, "a": "Daniel Jacobson"}, {"v": "XXVIII", "y": 2008, "a": "Penelope Maddy"}, {"v": "XXVIII", "y": 2008, "a": "Cheryl Misak"}, {"v": "XXVIII", "y": 2008, "a": "Agustín Rayo"}, {"v": "XXVIII", "y": 2008, "a": "Mark Schroeder"}, {"v": "XXVIII", "y": 2008, "a": "Michael Titelbaum"}, {"v": "XXIX", "y": 2009, "a": "Selim Berker"}, {"v": "XXIX", "y": 2009, "a": "Rachael (Ray) Briggs"}, {"v": "XXIX", "y": 2009, "a": "James Dreier"}, {"v": "XXIX", "y": 2009, "a": "Marc Lange"}, {"v": "XXIX", "y": 2009, "a": "Jessica Moss"}, {"v": "XXIX", "y": 2009, "a": "Jonathan Schaffer"}, {"v": "XXIX", "y": 2009, "a": "Mark Schroeder"}, {"v": "XXIX", "y": 2009, "a": "Stewart Shapiro"}, {"v": "XXIX", "y": 2009, "a": "Elliott Sober"}, {"v": "XXIX", "y": 2009, "a": "Johan van Benthem, Patrick Girard, Olivier Roy"}, {"v": "XXX", "y": 2010, "a": "Ned Block"}, {"v": "XXX", "y": 2010, "a": "Rachael (Ray) Briggs"}, {"v": "XXX", "y": 2010, "a": "Andrew Chignell"}, {"v": "XXX", "y": 2010, "a": "Adam Elga"}, {"v": "XXX", "y": 2010, "a": "Kit Fine"}, {"v": "XXX", "y": 2010, "a": "Hannes Leitgeb, Richard Pettigrew"}, {"v": "XXX", "y": 2010, "a": "Greg Restall"}, {"v": "XXX", "y": 2010, "a": "Jacob Ross"}, {"v": "XXX", "y": 2010, "a": "Philippe Schlenker"}, {"v": "XXX", "y": 2010, "a": "Roger White"}, {"v": "XXXI", "y": 2011, "a": "Helen Beebee"}, {"v": "XXXI", "y": 2011, "a": "Campbell Brown"}, {"v": "XXXI", "y": 2011, "a": "John Horty"}, {"v": "XXXI", "y": 2011, "a": "Paul Katsafanas"}, {"v": "XXXI", "y": 2011, "a": "David Liebesman"}, {"v": "XXXI", "y": 2011, "a": "Wayne Myrvold"}, {"v": "XXXI", "y": 2011, "a": "Samir Okasha"}, {"v": "XXXI", "y": 2011, "a": "Joshua Schechter"}, {"v": "XXXI", "y": 2011, "a": "Mark Schroeder"}, {"v": "XXXI", "y": 2011, "a": "Jason Turner"}, {"v": "XXXII", "y": 2012, "a": "Michael Caie"}, {"v": "XXXII", "y": 2012, "a": "Justin Clarke-Doane"}, {"v": "XXXII", "y": 2012, "a": "David Enoch, Levi Spectre, Talia Fisher"}, {"v": "XXXII", "y": 2012, "a": "Kit Fine"}, {"v": "XXXII", "y": 2012, "a": "Matthew Kotzen"}, {"v": "XXXII", "y": 2012, "a": "Marko Malink, Jacob Rosen"}, {"v": "XXXII", "y": 2012, "a": "Sarah Moss"}, {"v": "XXXII", "y": 2012, "a": "Jennifer Nagel"}, {"v": "XXXII", "y": 2012, "a": "Huw Price"}, {"v": "XXXII", "y": 2012, "a": "Clinton Tolley"}, {"v": "XXXIII", "y": 2013, "a": "Robert Merrihew Adams"}, {"v": "XXXIII", "y": 2013, "a": "Andrew Bacon"}, {"v": "XXXIII", "y": 2013, "a": "Jc Beall"}, {"v": "XXXIII", "y": 2013, "a": "Michael Caie"}, {"v": "XXXIII", "y": 2013, "a": "Kit Fine"}, {"v": "XXXIII", "y": 2013, "a": "Matthew Kotzen"}, {"v": "XXXIII", "y": 2013, "a": "Marc Lange"}, {"v": "XXXIII", "y": 2013, "a": "Frederick Neuhouser"}, {"v": "XXXIII", "y": 2013, "a": "Ian Phillips"}, {"v": "XXXIII", "y": 2013, "a": "Lea Ypi"}, {"v": "XXXIV", "y": 2014, "a": "Saba Bazargan"}, {"v": "XXXIV", "y": 2014, "a": "Justin Clarke-Doane"}, {"v": "XXXIV", "y": 2014, "a": "Kenny Easwaran"}, {"v": "XXXIV", "y": 2014, "a": "Hannes Leitgeb"}, {"v": "XXXIV", "y": 2014, "a": "Conor Mayo-Wilson"}, {"v": "XXXIV", "y": 2014, "a": "Christopher Menzel"}, {"v": "XXXIV", "y": 2014, "a": "Samuel Newlands"}, {"v": "XXXIV", "y": 2014, "a": "Anat Schechtman"}, {"v": "XXXIV", "y": 2014, "a": "Owen Ware"}, {"v": "XXXIV", "y": 2014, "a": "Timothy Williamson"}, {"v": "XXXV", "y": 2015, "a": "Andrew Bacon"}, {"v": "XXXV", "y": 2015, "a": "John Bengson"}, {"v": "XXXV", "y": 2015, "a": "Chiara Cordelli"}, {"v": "XXXV", "y": 2015, "a": "Kenny Easwaran"}, {"v": "XXXV", "y": 2015, "a": "Marko Malink"}, {"v": "XXXV", "y": 2015, "a": "Victoria McGeer"}, {"v": "XXXV", "y": 2015, "a": "James Messina"}, {"v": "XXXV", "y": 2015, "a": "Jeffrey Sanford Russell, John Hawthorne, Lara Buchak"}, {"v": "XXXV", "y": 2015, "a": "Charles Sebens"}, {"v": "XXXV", "y": 2015, "a": "Michael Titelbaum"}, {"v": "XXXVI", "y": 2016, "a": "Luc Bovens"}, {"v": "XXXVI", "y": 2016, "a": "Fabrizio Cariani"}, {"v": "XXXVI", "y": 2016, "a": "Shamik Dasgupta"}, {"v": "XXXVI", "y": 2016, "a": "Cian Dorr"}, {"v": "XXXVI", "y": 2016, "a": "Jacob Klein"}, {"v": "XXXVI", "y": 2016, "a": "Samuel Levey"}, {"v": "XXXVI", "y": 2016, "a": "Anat Schechtman"}, {"v": "XXXVI", "y": 2016, "a": "Jean-Luc Solère"}, {"v": "XXXVI", "y": 2016, "a": "Una Stojnić"}, {"v": "XXXVI", "y": 2016, "a": "Alex Voorhoeve, Marc Fleurbaey"}, {"v": "XXXVII", "y": 2017, "a": "Jeffrey Barrett, Brian Skyrms"}, {"v": "XXXVII", "y": 2017, "a": "Liam Kofi Bright"}, {"v": "XXXVII", "y": 2017, "a": "Lara Buchak"}, {"v": "XXXVII", "y": 2017, "a": "David Enoch"}, {"v": "XXXVII", "y": 2017, "a": "Jane Friedman"}, {"v": "XXXVII", "y": 2017, "a": "Marko Malink"}, {"v": "XXXVII", "y": 2017, "a": "Derek Parfit"}, {"v": "XXXVII", "y": 2017, "a": "Christopher Raymond"}, {"v": "XXXVII", "y": 2017, "a": "Kim Sterelny, Ben Fraser"}, {"v": "XXXVII", "y": 2017, "a": "Stephen J. White"}, {"v": "XXXVIII", "y": 2018, "a": "Mark Alfano, J. Adam Carter, Marc Cheong"}, {"v": "XXXVIII", "y": 2018, "a": "Jc Beall"}, {"v": "XXXVIII", "y": 2018, "a": "Selim Berker"}, {"v": "XXXVIII", "y": 2018, "a": "Guillermo Del Pinal"}, {"v": "XXXVIII", "y": 2018, "a": "Louise Hanson"}, {"v": "XXXVIII", "y": 2018, "a": "Remco Heesen"}, {"v": "XXXVIII", "y": 2018, "a": "Matthias Jenny"}, {"v": "XXXVIII", "y": 2018, "a": "Dilip Ninan"}, {"v": "XXXVIII", "y": 2018, "a": "Amia Srinivasan"}, {"v": "XXXVIII", "y": 2018, "a": "Kenneth Walden"}, {"v": "XXXIX", "y": 2019, "a": "Brad Armendt"}, {"v": "XXXIX", "y": 2019, "a": "Maegan Fairchild"}, {"v": "XXXIX", "y": 2019, "a": "Øystein Linnebo, Stewart Shapiro"}, {"v": "XXXIX", "y": 2019, "a": "Jon McGinnis"}, {"v": "XXXIX", "y": 2019, "a": "Jennifer Morton, Sarah Paul"}, {"v": "XXXIX", "y": 2019, "a": "Jessica Moss, Whitney Schwab"}, {"v": "XXXIX", "y": 2019, "a": "Sarah Moss"}, {"v": "XXXIX", "y": 2019, "a": "C. Thi Nguyen"}, {"v": "XXXIX", "y": 2019, "a": "Susanna Rinard"}, {"v": "XXXIX", "y": 2019, "a": "Anat Schechtman"}, {"v": "XL", "y": 2020, "a": "Zach Barnett"}, {"v": "XL", "y": 2020, "a": "Susanne Bobzien, Simon Shogry"}, {"v": "XL", "y": 2020, "a": "Renée Jorgensen"}, {"v": "XL", "y": 2020, "a": "Christopher Fowles"}, {"v": "XL", "y": 2020, "a": "Jane Friedman"}, {"v": "XL", "y": 2020, "a": "Waheed Hussain"}, {"v": "XL", "y": 2020, "a": "Marc Lange"}, {"v": "XL", "y": 2020, "a": "C. Thi Nguyen, Bekka Williams"}, {"v": "XL", "y": 2020, "a": "Verónica Gómez Sánchez"}, {"v": "XL", "y": 2020, "a": "Vida Yao"}, {"v": "XLI", "y": 2021, "a": "Louis deRosset"}, {"v": "XLI", "y": 2021, "a": "J. Dmitri Gallow"}, {"v": "XLI", "y": 2021, "a": "Alan Hájek, Wlodek Rabinowicz"}, {"v": "XLI", "y": 2021, "a": "Thomas Hurka"}, {"v": "XLI", "y": 2021, "a": "Matthew Mandelkern"}, {"v": "XLI", "y": 2021, "a": "Stephen Menn"}, {"v": "XLI", "y": 2021, "a": "Shyam Nair"}, {"v": "XLI", "y": 2021, "a": "Theron Pummer"}, {"v": "XLI", "y": 2021, "a": "Una Stojnić"}, {"v": "XLI", "y": 2021, "a": "Monique Wonderly"}, {"v": "XLII", "y": 2022, "a": "James Allen"}, {"v": "XLII", "y": 2022, "a": "Elizabeth Barnes"}, {"v": "XLII", "y": 2022, "a": "Richard Bradley"}, {"v": "XLII", "y": 2022, "a": "Sarah Buss"}, {"v": "XLII", "y": 2022, "a": "Eddy Keming Chen"}, {"v": "XLII", "y": 2022, "a": "Karolina Hübner"}, {"v": "XLII", "y": 2022, "a": "Yoaav Isaacs, John Hawthorne, Jeffrey Sanford Russell"}, {"v": "XLII", "y": 2022, "a": "Chungyoung Lee"}, {"v": "XLII", "y": 2022, "a": "Jake Quilty-Dunn, Nicolas Porot, Eric Mandelbaum"}, {"v": "XLII", "y": 2022, "a": "Francesca Zaffora Blando"}, {"v": "XLIII", "y": 2023, "a": "Mark Alznauer"}, {"v": "XLIII", "y": 2023, "a": "Bradford Cokelet"}, {"v": "XLIII", "y": 2023, "a": "Kevin Dorst"}, {"v": "XLIII", "y": 2023, "a": "Melissa Fusco"}, {"v": "XLIII", "y": 2023, "a": "Tyler Knowlton, Paul Pietroski, Alexander Williams, Justin Halberda, Jeffrey Lidz"}, {"v": "XLIII", "y": 2023, "a": "Berislav Marušić, Stephen J. White"}, {"v": "XLIII", "y": 2023, "a": "Joshua Mendelsohn"}, {"v": "XLIII", "y": 2023, "a": "Jacob Nebel"}, {"v": "XLIII", "y": 2023, "a": "Jeffrey Sanford Russell"}, {"v": "XLIII", "y": 2023, "a": "Vida Yao"}, {"v": "XLIV", "y": 2024, "a": "Rosalind Chaplin"}, {"v": "XLIV", "y": 2024, "a": "Nicholas DiBella"}, {"v": "XLIV", "y": 2024, "a": "Caspar Jacobs"}, {"v": "XLIV", "y": 2024, "a": "Fiona Leigh"}, {"v": "XLIV", "y": 2024, "a": "Daniel Muñoz"}, {"v": "XLIV", "y": 2024, "a": "Dilip Ninan"}, {"v": "XLIV", "y": 2024, "a": "Ian Shane Peebles"}, {"v": "XLIV", "y": 2024, "a": "Nick Riggle"}, {"v": "XLIV", "y": 2024, "a": "Ezra Rubenstein"}, {"v": "XLIV", "y": 2024, "a": "Daniel Wodak"}, {"v": "XLV", "y": 2025, "a": "Evan Behrle"}, {"v": "XLV", "y": 2025, "a": "Sam Berstler"}, {"v": "XLV", "y": 2025, "a": "Kyle Blumberg, Ben Holguín"}, {"v": "XLV", "y": 2025, "a": "Liam Kofi Bright, Nathan Gabriel, Cailin O'Connor, Olúfémi O. Táíwò"}, {"v": "XLV", "y": 2025, "a": "Colin Chamberlain"}, {"v": "XLV", "y": 2025, "a": "Dai Heide"}, {"v": "XLV", "y": 2025, "a": "Elselijn Kingma, Fiona Woollard"}, {"v": "XLV", "y": 2025, "a": "Alexander Meehan, Snow Zhang"}, {"v": "XLV", "y": 2025, "a": "Paulina Sliwa"}, {"v": "XLV", "y": 2025, "a": "P. Quinn White"}];
 
-        document.addEventListener('DOMContentLoaded', function () {
+    const SURNAME_OVERRIDES = {
+        "Jeffrey Sanford Russell": "Russell",
+        "Justin Clarke-Doane": "Clarke-Doane",
+        "Liam Kofi Bright": "Bright",
+        "C. Thi Nguyen": "Nguyen",
+        "Conor Mayo-Wilson": "Mayo-Wilson",
+        "Jean-Luc Solère": "Solère",
+        "J. Adam Carter": "Carter",
+        "Guillermo Del Pinal": "Del Pinal",
+        "Verónica Gómez Sánchez": "Gómez Sánchez",
+        "Louis deRosset": "deRosset",
+        "J. Dmitri Gallow": "Gallow",
+        "Eddy Keming Chen": "Chen",
+        "Jake Quilty-Dunn": "Quilty-Dunn",
+        "Francesca Zaffora Blando": "Zaffora Blando",
+        "Ian Shane Peebles": "Peebles",
+        "Olúfémi O. Táíwò": "Táíwò",
+        "P. Quinn White": "White",
+        "Robert Merrihew Adams": "Adams",
+        "Stephen J. White": "White",
+        "Kai von Fintel": "von Fintel",
+        "Johan van Benthem": "van Benthem"
+    };
 
-            new Masonry('.philosophers-grid', {
+    function getSurname(fullName) {
+        if (SURNAME_OVERRIDES[fullName]) return SURNAME_OVERRIDES[fullName];
+        const parts = fullName.trim().split(/\s+/);
+        return parts[parts.length - 1];
+    }
 
-                itemSelector: '.philosopher-card',
+    const countedAuthors = AUTHORS_DATA.filter(a => a.c);
+    const deptMap = new Map();
 
-                columnWidth: '.philosopher-card',
-
-                gutter: 40,
-
-                percentPosition: true
-
-            });
-
+    RANKING_DATA.forEach(r => {
+        deptMap.set(r.Department, {
+            rank: r.Rank,
+            dept: r.Department,
+            credits: r["Selection credits"],
+            facultyCount: r["Philosophers counted"],
+            faculty: []
         });
+    });
 
-    </script>
+    countedAuthors.forEach(a => {
+        if (!deptMap.has(a.d)) {
+            deptMap.set(a.d, {
+                rank: 32,
+                dept: a.d,
+                credits: 0,
+                facultyCount: 0,
+                faculty: []
+            });
+        }
+        deptMap.get(a.d).faculty.push(a);
+    });
+
+    const ALL_DEPARTMENTS = Array.from(deptMap.values()).map(d => {
+        d.credits = d.faculty.reduce((sum, f) => sum + f.s, 0);
+        d.facultyCount = d.faculty.length;
+        d.faculty.sort((a, b) => (b.s - a.s) || getSurname(a.p).localeCompare(getSurname(b.p)));
+        return d;
+    }).sort((a, b) => (b.credits - a.credits) || (b.facultyCount - a.facultyCount) || a.dept.localeCompare(b.dept));
+
+    let prevCredits = null;
+    let currentRank = 0;
+    ALL_DEPARTMENTS.forEach((d, idx) => {
+        if (d.credits !== prevCredits) {
+            currentRank = idx + 1;
+            prevCredits = d.credits;
+        }
+        d.rank = currentRank;
+    });
+
+    function formatDepartmentSurnames(facultyList) {
+        const counts = {};
+        facultyList.forEach(f => {
+            const sn = getSurname(f.p);
+            counts[sn] = (counts[sn] || 0) + 1;
+        });
+        return facultyList.map(f => {
+            const sn = getSurname(f.p);
+            const label = counts[sn] > 1 ? `${f.p.split(/\s+/)[0]} ${sn}` : sn;
+            const mult = f.s > 1 ? ` (${f.s})` : "";
+            return `${label}${mult}`;
+        }).join(", ");
+    }
+
+    function renderFacultyDrawer(facultyList) {
+        return `
+            <div class="pa-drawer-grid">
+                ${facultyList.map(f => `
+                    <div class="pa-faculty-card">
+                        <div class="pa-faculty-top">
+                            <span>${f.p}</span>
+                            <span class="pa-vol-tag">${f.s}× · ${f.v}</span>
+                        </div>
+                        ${f.n ? `<div class="pa-faculty-note">${f.n}</div>` : ""}
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    function renderDepartmentRows(tbodyEl, departments, expandedSet) {
+        tbodyEl.innerHTML = "";
+        departments.forEach(d => {
+            const isExpanded = expandedSet.has(d.dept);
+            const tr = document.createElement("tr");
+            tr.className = "pa-data-row" + (isExpanded ? " expanded" : "");
+            tr.innerHTML = `
+                <td class="pa-rank">${d.rank}</td>
+                <td class="pa-dept"><span class="pa-caret">▶</span> ${d.dept}</td>
+                <td class="pa-num">${d.credits}</td>
+                <td class="pa-num">${d.facultyCount}</td>
+                <td class="pa-surnames">${formatDepartmentSurnames(d.faculty)}</td>
+            `;
+            tr.addEventListener("click", (e) => {
+                if (e.target.tagName === "A") return;
+                if (expandedSet.has(d.dept)) expandedSet.delete(d.dept);
+                else expandedSet.add(d.dept);
+                renderDepartmentRows(tbodyEl, departments, expandedSet);
+            });
+            tbodyEl.appendChild(tr);
+
+            if (isExpanded) {
+                const drawerTr = document.createElement("tr");
+                drawerTr.className = "pa-drawer";
+                drawerTr.innerHTML = `<td colspan="5">${renderFacultyDrawer(d.faculty)}</td>`;
+                tbodyEl.appendChild(drawerTr);
+            }
+        });
+    }
+
+    // PA View 1: Top 23 (31 departments with 2+ credits)
+    const top23Departments = ALL_DEPARTMENTS.filter(d => d.credits >= 2);
+    const expandedTop23 = new Set();
+    const tbodyTop23 = document.getElementById("pa-tbody-top23");
+    renderDepartmentRows(tbodyTop23, top23Departments, expandedTop23);
+
+    const toggleAllBtn = document.getElementById("pa-toggle-all");
+    toggleAllBtn.addEventListener("click", () => {
+        if (expandedTop23.size === top23Departments.length) {
+            expandedTop23.clear();
+            toggleAllBtn.textContent = "Expand all faculty";
+        } else {
+            top23Departments.forEach(d => expandedTop23.add(d.dept));
+            toggleAllBtn.textContent = "Collapse all faculty";
+        }
+        renderDepartmentRows(tbodyTop23, top23Departments, expandedTop23);
+    });
+
+    // PA View 4: Volumes XXVII–XLV
+    const volumesGrid = document.getElementById("pa-vol-grid");
+    const volSearch = document.getElementById("pa-vol-search");
+
+    const volOrder = [];
+    const volGroups = new Map();
+    SELECTIONS_DATA.forEach(item => {
+        if (!volGroups.has(item.v)) {
+            volGroups.set(item.v, { volume: item.v, year: item.y, entries: [] });
+            volOrder.push(item.v);
+        }
+        volGroups.get(item.v).entries.push(item.a);
+    });
+
+    function renderVolumes() {
+        const q = volSearch.value.trim().toLowerCase();
+        volumesGrid.innerHTML = volOrder.slice().reverse().map(vKey => {
+            const g = volGroups.get(vKey);
+            const matches = !q ||
+                g.volume.toLowerCase().includes(q) ||
+                String(g.year).includes(q) ||
+                g.entries.some(e => e.toLowerCase().includes(q));
+            if (!matches) return "";
+            return `
+                <div class="pa-vol-card">
+                    <div class="pa-vol-head">
+                        <span>Volume ${g.volume}</span>
+                        <span class="pa-vol-year">Literature of ${g.year}</span>
+                    </div>
+                    <ul class="pa-vol-list">
+                        ${g.entries.map(authorStr => `<li>${authorStr}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+        }).join("");
+    }
+
+    volSearch.addEventListener("input", renderVolumes);
+    renderVolumes();
+
+    // PA Sub-navigation
+    const paTabs = document.querySelectorAll(".pa-tab");
+    const paPanels = document.querySelectorAll(".pa-panel");
+
+    function switchPaView(viewId, updateHash = true) {
+        const target = document.getElementById(`pa-view-${viewId}`) ? viewId : "top23";
+        paTabs.forEach(t => t.classList.toggle("active", t.dataset.paView === target));
+        paPanels.forEach(p => p.classList.toggle("active", p.id === `pa-view-${target}`));
+        if (updateHash) {
+            history.replaceState(null, "", `#${target}`);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    paTabs.forEach(tab => {
+        tab.addEventListener("click", () => switchPaView(tab.dataset.paView));
+    });
+
+    document.querySelectorAll("[data-pa-jump]").forEach(btn => {
+        btn.addEventListener("click", () => switchPaView(btn.dataset.paJump));
+    });
+
+</script>
 
 </body>
-
 </html>
-
-
-
